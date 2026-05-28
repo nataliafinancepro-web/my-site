@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финансовый директор - Наведение порядка в бизнесе</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #95a4ff;
+            --primary-dark: #7b8df5;
+            --primary-light: #d6deff;
+            --bg-body: #f4f7ff;
+            --bg-white: #ffffff;
+            --text-dark: #111827;
+            --text-body: #374151;
+            --text-light: #6b7280;
+            --border-radius-lg: 24px;
+            --border-radius-xl: 32px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-body);
+            background-color: var(--bg-body);
+            line-height: 1.5;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .title-font {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; margin-bottom: 20px; }
+        h2 { font-size: clamp(24px, 3.5vw, 36px); font-weight: 800; margin-bottom: 40px; }
+        h3 { font-size: clamp(18px, 2.5vw, 22px); font-weight: 700; }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding { padding: 80px 0; }
+
+        /* кнопки и бейджи */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 15px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(149, 164, 255, 0.4);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 24px;
+            background: var(--bg-white);
+            color: var(--text-dark);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .badge-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .badge-gradient {
+            background: linear-gradient(90deg, #95a4ff, #7ce0db);
+            color: var(--text-dark);
+        }
+
+        /* Header */
+        header {
+            background: var(--primary);
+            color: #fff;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover { opacity: 0.8; }
+        
+        .logo-text { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 20px; }
+
+        /* Hero */
+        .hero {
+            padding: 40px 0 60px;
+            background: linear-gradient(180deg, #f4f7ff 0%, #e6efff 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+            margin-bottom: 24px;
+        }
+
+        .hero-left {
+            background: var(--primary-light);
+            padding: 40px;
+            border-radius: var(--border-radius-xl);
+            position: relative;
+        }
+
+        .hero-date {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .hero-desc-box {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            font-size: 18px;
+            backdrop-filter: blur(10px);
+            border: 1px solid #fff;
+        }
+
+        .hero-right {
+            background: var(--bg-white);
+            border-radius: var(--border-radius-xl);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        
+        .hero-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: bottom;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .hero-bottom-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1.5fr;
+            gap: 16px;
+        }
+
+        .h-card {
+            background: var(--primary-light);
+            padding: 24px;
+            border-radius: var(--border-radius-lg);
+            position: relative;
+            font-weight: 500;
+            font-size: 15px;
+            margin-top: 16px;
+        }
+        
+        .h-card.wide {
+            background: var(--bg-white);
+            margin-top: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-num {
+            position: absolute;
+            top: -16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            border: 3px solid var(--bg-body);
+        }
+
+        /* Преимущества / Результаты */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .benefit-card {
+            background: var(--bg-body);
+            border-radius: var(--border-radius-lg);
+            padding: 32px 24px;
+            position: relative;
+            transition: var(--transition);
+            border: 1px solid var(--primary-light);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(149, 164, 255, 0.15);
+            border-color: var(--primary);
+        }
+
+        .b-num {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--primary-light);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        /* Слайдер (Как я работаю) */
+        .slider-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            padding-bottom: 20px;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            gap: 24px;
+        }
+
+        .slide-item {
+            flex: 0 0 100%;
+            background: var(--primary);
+            border-radius: var(--border-radius-xl);
+            display: flex;
+            overflow: hidden;
+            color: #fff;
+            border: 1px solid var(--primary-light);
+        }
+
+        .slide-img {
+            flex: 1;
+            min-height: 350px;
+            position: relative;
+            background: var(--primary-dark);
+        }
+
+        .slide-img img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            mix-blend-mode: overlay;
+            opacity: 0.8;
+        }
+
+        .slide-content {
+            flex: 1.2;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide-badge {
+            background: #fff;
+            color: var(--text-dark);
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            margin-bottom: 24px;
+            align-self: flex-start;
+        }
+
+        .slide-content h3 {
+            color: #fff;
+            margin-bottom: 16px;
+            font-size: 24px;
+        }
+
+        .slide-content p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .slider-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border: none;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .slider-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .slider-hint {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 16px;
+        }
+
+        /* Вертикальные карточки (Кейсы) */
+        .format-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .format-card {
+            background: var(--primary-light);
+            border-radius: var(--border-radius-xl);
+            padding: 32px 24px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .format-card h3 {
+            color: var(--primary-dark);
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .format-card .white-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 16px;
+            font-size: 14px;
+            margin-top: auto;
+            border: 1px solid var(--primary-light);
+        }
+        
+        .format-card p {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        /* Цифры */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        
+        .stat-box {
+            background: var(--primary-light);
+            border-radius: var(--border-radius-xl);
+            padding: 40px;
+            border: 1px solid #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .stat-number {
+            font-family: 'Montserrat';
+            font-size: 64px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        /* Обо мне (Асимметричная сетка) */
+        .about-new-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+            margin-bottom: 40px;
+        }
+
+        .about-author-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .about-author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-light);
+        }
+
+        .about-author-info h3 {
+            font-size: 24px;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .about-author-info p {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .about-lead {
+            font-size: 22px;
+            color: var(--text-dark);
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 30px;
+        }
+
+        .about-benefits {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .about-benefits li {
+            position: relative;
+            padding-left: 24px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .about-benefits li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .about-media-col {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .about-video-new {
+            background: var(--primary-light);
+            border-radius: var(--border-radius-xl);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--primary-light);
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(149, 164, 255, 0.1);
+        }
+
+        .about-video-new img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: bottom;
+            opacity: 0.9;
+        }
+
+        .play-btn {
+            position: relative;
+            z-index: 2;
+            width: 64px;
+            height: 64px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(149, 164, 255, 0.3);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            background: var(--primary-dark);
+        }
+
+        .stats-2x2-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-micro {
+            background: var(--bg-white);
+            border: 1px solid var(--primary-light);
+            border-radius: var(--border-radius-lg);
+            padding: 20px;
+            text-align: left;
+            transition: var(--transition);
+        }
+
+        .stat-micro:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .stat-micro .s-num {
+            font-family: 'Montserrat';
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .stat-micro .s-text {
+            font-size: 13px;
+            color: var(--text-body);
+            line-height: 1.4;
+        }
+
+        /* Интерактивные кейсы (Табы - всё на одном экране) */
+        .cases-tabs-container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .cases-tabs-sidebar {
+            flex: 0 0 35%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .case-tab-btn {
+            background: var(--bg-white);
+            border: 1px solid var(--primary-light);
+            padding: 20px 24px;
+            border-radius: 20px;
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(149, 164, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .case-tab-btn span {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-light);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .case-tab-btn strong {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .case-tab-btn:hover {
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .case-tab-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(149, 164, 255, 0.3);
+            transform: translateX(4px);
+        }
+
+        .case-tab-btn.active span,
+        .case-tab-btn.active strong {
+            color: #fff;
+        }
+
+        .cases-tabs-content {
+            flex: 1;
+            background: var(--bg-white);
+            border-radius: var(--border-radius-xl);
+            padding: 40px;
+            box-shadow: 0 12px 32px rgba(149, 164, 255, 0.1);
+            border: 1px solid var(--primary-light);
+            min-height: 480px;
+            position: relative;
+        }
+
+        .case-tab-pane {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .case-tab-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .case-tags-premium {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .case-tag-premium {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .case-title-premium {
+            font-size: 24px;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .case-desc-premium {
+            font-size: 15px;
+            color: var(--text-body);
+            line-height: 1.5;
+            margin: 0 0 24px 0;
+        }
+
+        .case-pane-cols {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            background: var(--bg-body);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid #fff;
+        }
+
+        .case-pane-cols p {
+            font-size: 14px;
+            color: var(--text-body);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .case-pane-cols strong {
+            display: block;
+            color: var(--primary-dark);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: var(--primary);
+            border-radius: 16px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .faq-question {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .faq-icon {
+            font-size: 24px;
+            font-weight: 300;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+        
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 24px 20px;
+            max-height: 300px;
+        }
+
+        /* CTA (Разделенный экран с фоном) */
+        .cta-premium {
+            background: var(--bg-white);
+            border-radius: var(--border-radius-xl);
+            border: 1px solid var(--primary-light);
+            box-shadow: 0 20px 40px rgba(149, 164, 255, 0.1);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: stretch;
+        }
+
+        .cta-text-side {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .cta-premium h2 {
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .cta-premium p.cta-desc {
+            color: var(--text-body);
+            font-size: 16px;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .cta-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cta-step {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .cta-step-num {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .cta-step p {
+            font-size: 15px;
+            color: var(--text-body);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .cta-visual-side {
+            position: relative;
+            padding: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+        }
+
+        .cta-visual-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cta-visual-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(149, 164, 255, 0.85) 0%, rgba(123, 141, 245, 0.95) 100%);
+        }
+
+        .tg-card {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #fff;
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .tg-card-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .tg-card img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            margin-bottom: 16px;
+            border: 3px solid var(--primary-light);
+        }
+
+        .tg-card h4 {
+            font-size: 20px;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+            text-transform: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+        }
+
+        .tg-status {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tg-status::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #10B981;
+            border-radius: 50%;
+        }
+
+        footer {
+            background: var(--primary);
+            color: #fff;
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            font-size: 13px;
+        }
+        
+        .footer-grid a { display: block; margin-bottom: 10px; text-decoration: underline; opacity: 0.8; }
+
+        /* Адаптив */
+        @media (max-width: 992px) {
+            .hero-grid, .hero-bottom-cards, .format-grid, .stats-grid, .benefits-grid, .about-new-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-2x2-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero-bottom-cards .h-card { margin-top: 16px; }
+            .nav-links { display: none; }
+            
+            .cases-tabs-container {
+                flex-direction: column;
+            }
+            .cases-tabs-sidebar {
+                width: 100%;
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            .case-tab-btn {
+                min-width: 260px;
+                padding: 16px;
+            }
+            .case-tab-btn:hover, .case-tab-btn.active {
+                transform: translateY(-4px);
+            }
+            .case-pane-cols {
+                grid-template-columns: 1fr;
+            }
+            
+            /* CTA Адаптив */
+            .cta-premium {
+                grid-template-columns: 1fr;
+            }
+            .cta-visual-side {
+                padding: 40px 20px;
+            }
+            .cta-text-side {
+                padding: 40px 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide-item {
+                flex-direction: column;
+            }
+            .slide-img {
+                min-height: 200px;
+            }
+            .slide-content {
+                padding: 24px;
+            }
+            .cases-tabs-content {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo-text">НАТАЛЬЯ ЕРОХИНА</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-left">
+                    <h1>СИСТЕМНЫЙ ФИНАНСОВЫЙ ДИРЕКТОР</h1>
+                    <div class="hero-desc-box">
+                        <b>Контроль денег и рост чистой прибыли:</b> вы поймете, сколько бизнес зарабатывает на самом деле, куда уходят деньги и какие решения помогут избежать кассовых разрывов.
+                    </div>
+                    <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+                        <a href="#contacts" class="btn">ОБСУДИТЬ ВАШ БИЗНЕС</a>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <img src="https://i.yapx.ru/duaWY.png" alt="Финансовый директор">
+                </div>
+            </div>
+
+            <div class="hero-bottom-cards">
+                <div class="h-card">
+                    <div class="card-num">01</div>
+                    выручка растет, а чистая прибыль падает или стоит на месте
+                </div>
+                <div class="h-card">
+                    <div class="card-num">02</div>
+                    постоянные кассовые разрывы: деньги в обороте есть, а на счетах пусто
+                </div>
+                <div class="h-card">
+                    <div class="card-num">03</div>
+                    управленческие решения принимаются интуитивно, без опоры на цифры
+                </div>
+                <div class="h-card wide">
+                    <h3 style="margin-bottom: 8px;">ПОРА ДЕЛЕГИРОВАТЬ ФИНАНСЫ</h3>
+                    <p>если вы устали тушить пожары и хотите управлять бизнесом на основе точной аналитики.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Экран 2 -->
+    <section class="section-padding" style="background: var(--bg-white);">
+        <div class="container">
+            <h2 style="text-align: center; max-width: 900px; margin: 0 auto 20px;">ЧТО ИЗМЕНИТСЯ, КОГДА В ФИНАНСАХ ПОЯВИТСЯ ПОРЯДОК</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 50px; font-size: 18px; color: var(--text-body);">Я выстраиваю систему, в которой видно не только сколько денег пришло, но и сколько бизнес реально заработал, где теряется прибыль и какие решения нужно принять заранее.</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="b-num">01</div>
+                    <h3 style="margin-bottom: 12px; font-size: 18px; color: var(--primary-dark);">Вы видите реальную прибыль</h3>
+                    <p style="font-size: 15px;">Не только оборот и остаток на счёте, а понятную картину: сколько компания заработала, какие расходы съели результат и сколько можно безопасно вывести.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="b-num">02</div>
+                    <h3 style="margin-bottom: 12px; font-size: 18px; color: var(--primary-dark);">Деньги перестают исчезать "непонятно куда"</h3>
+                    <p style="font-size: 15px;">Появляется контроль движения денег: поступления, оплаты, налоги, зарплаты, подрядчики и обязательства собраны в единую систему.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="b-num">03</div>
+                    <h3 style="margin-bottom: 12px; font-size: 18px; color: var(--primary-dark);">Кассовые разрывы становятся прогнозируемыми</h3>
+                    <p style="font-size: 15px;">Вы заранее видите, когда может не хватить денег, и успеваете управлять платежами до момента срочной нехватки.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="b-num">04</div>
+                    <h3 style="margin-bottom: 12px; font-size: 18px; color: var(--primary-dark);">Отчёты становятся понятными для собственника</h3>
+                    <p style="font-size: 15px;">Вместо бухгалтерских проводок - управленческие отчёты и дашборд на языке бизнеса: прибыль, деньги, маржа, расходы, обязательства, точки риска.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="b-num">05</div>
+                    <h3 style="margin-bottom: 12px; font-size: 18px; color: var(--primary-dark);">Решения принимаются не на ощущениях</h3>
+                    <p style="font-size: 15px;">Вы понимаете, можно ли нанимать людей, запускать рекламу, выводить дивиденды, брать подрядчиков или масштабировать проект.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="b-num">06</div>
+                    <h3 style="margin-bottom: 12px; font-size: 18px; color: var(--primary-dark);">Появляются точки роста чистой прибыли</h3>
+                    <p style="font-size: 15px;">Становится видно, какие продукты, направления, расходы и процессы влияют на финансовый результат компании.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Экран 3: Как я работаю (Слайдер) -->
+    <section id="process" class="section-padding">
+        <div class="container">
+            <h2 style="text-align: center; max-width: 900px; margin: 0 auto 20px;">КАК ФИНАНСЫ ПРЕВРАЩАЮТСЯ В ПОНЯТНУЮ СИСТЕМУ УПРАВЛЕНИЯ</h2>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
+                <div class="sim-badge" style="margin-bottom: 16px;">Мой подход: абсолютная прозрачность</div>
+                <p style="font-size: 18px; color: var(--text-body);">Я настраиваю автоматический сбор данных из ваших 1С, CRM и банков, сводя их в единую красивую панель руководителя.</p>
+            </div>
+            
+            <div class="slider-container">
+                <div class="slider-track" id="sliderTrack">
+                    
+                    <!-- Шаг 1 -->
+                    <div class="slide-item">
+                        <div class="slide-img">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Диагностика">
+                        </div>
+                        <div class="slide-content">
+                            <div class="slide-badge">Шаг 01</div>
+                            <h3>Диагностика финансовой картины</h3>
+                            <p>разбираю, как сейчас устроены деньги в бизнесе: доходы, расходы, обязательства, долги, налоги, зарплаты, движение средств и текущие отчёты.</p>
+                        </div>
+                    </div>
+
+                    <!-- Шаг 2 -->
+                    <div class="slide-item">
+                        <div class="slide-img">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Поиск слабых мест">
+                        </div>
+                        <div class="slide-content">
+                            <div class="slide-badge">Шаг 02</div>
+                            <h3>Поиск слабых мест</h3>
+                            <p>показываю, где бизнес теряет прибыль, почему денег не хватает при росте оборота, какие расходы давят на результат и где есть риск кассовых разрывов.</p>
+                        </div>
+                    </div>
+
+                    <!-- Шаг 3 -->
+                    <div class="slide-item">
+                        <div class="slide-img">
+                            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Настройка учета">
+                        </div>
+                        <div class="slide-content">
+                            <div class="slide-badge">Шаг 03</div>
+                            <h3>Настройка управленческого учёта</h3>
+                            <p>собираю понятные отчёты: опиу, ддс, платёжный календарь, фонды, аналитику по направлениям, проектам или продуктам.</p>
+                        </div>
+                    </div>
+
+                    <!-- Шаг 4 -->
+                    <div class="slide-item">
+                        <div class="slide-img">
+                            <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Внедрение дашборда">
+                        </div>
+                        <div class="slide-content">
+                            <div class="slide-badge">Шаг 04</div>
+                            <h3>Внедрение дашборда</h3>
+                            <p>вы получаете наглядную картину по ключевым показателям: прибыль, деньги, маржа, расходы, обязательства, план-факт и точки риска.</p>
+                        </div>
+                    </div>
+
+                    <!-- Шаг 5 -->
+                    <div class="slide-item">
+                        <div class="slide-img">
+                            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Сопровождение решений">
+                        </div>
+                        <div class="slide-content">
+                            <div class="slide-badge">Шаг 05</div>
+                            <h3>Финансовое сопровождение решений</h3>
+                            <p>помогаю читать цифры и принимать решения: сколько можно вывести, где сократить расходы, когда нанимать, запускать рекламу, масштабироваться или притормозить.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="slider-nav">
+                    <button class="slider-btn" id="btnPrev">&lt;</button>
+                    <button class="slider-btn" id="btnNext">&gt;</button>
+                </div>
+                <div class="slider-hint">Нажимайте на стрелки, чтобы просмотреть все этапы работы</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Экран 4: Обо мне -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px;">ПОЧЕМУ СОБСТВЕННИКИ ДОВЕРЯЮТ МНЕ СВОЙ БИЗНЕС</h2>
+            
+            <div class="about-new-grid">
+                <div class="about-text-col">
+                    <div class="about-author-header">
+                        <img src="https://i.yapx.ru/duecE.png" alt="Наталья Ерохина" class="about-author-avatar">
+                        <div class="about-author-info">
+                            <h3>Наталья Ерохина</h3>
+                            <p>финансовый директор · налоговый консультант</p>
+                        </div>
+                    </div>
+                    
+                    <div class="about-lead">
+                        Я не просто свожу таблицы. Я нахожу скрытые резервы вашего бизнеса и превращаю хаос в прогнозируемую прибыль.
+                    </div>
+                    
+                    <ul class="about-benefits">
+                        <li><b>Двойная экспертиза:</b> финдир и налоговый консультант в одном лице. Анализирую ваши налоги, нахожу скрытые льготы и законные способы снизить нагрузку. Возвращаю переплаты живыми деньгами в бизнес.</li>
+                        <li><b>Системный подход:</b> не просто делаю разовый отчет, а выстраиваю финансовую архитектуру. Учет продолжает работать на вас годами даже после завершения активной фазы проекта.</li>
+                        <li><b>Бизнес-язык, а не бухгалтерия:</b> перевожу сложные цифры в понятные дашборды без терминов. Вы сами будете видеть, куда двигать компанию и какие решения принесут деньги.</li>
+                    </ul>
+                </div>
+                
+                <div class="about-media-col">
+                    <div class="about-video-new">
+                        <iframe src="https://kinescope.io/embed/3H1anX7W7R2EXyM5Vxo627" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen style="position: absolute; width: 100%; height: 100%; top: 0; left: 0;"></iframe>
+                    </div>
+                    
+                    <div class="stats-2x2-grid">
+                        <div class="stat-micro">
+                            <div class="s-num">9 лет</div>
+                            <div class="s-text">практического опыта<br>в управлении финансами</div>
+                        </div>
+                        <div class="stat-micro">
+                            <div class="s-num">> 15 млн</div>
+                            <div class="s-text">реальных денег, сэкономленных<br>на налогах для клиентов</div>
+                        </div>
+                        <div class="stat-micro">
+                            <div class="s-num">до 6 лет</div>
+                            <div class="s-text">средний срок работы<br>с постоянными клиентами</div>
+                        </div>
+                        <div class="stat-micro">
+                            <div class="s-num">3 недели</div>
+                            <div class="s-text">время до первых измеримых<br>результатов в вашем бизнесе</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Экран 5: Практические кейсы (Интерактивные вкладки) -->
+    <section class="section-padding" style="background: var(--bg-white);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px;">ПРАКТИЧЕСКИЕ КЕЙСЫ</h2>
+            
+            <div class="cases-tabs-container">
+                <!-- Сайдбар с кнопками -->
+                <div class="cases-tabs-sidebar">
+                    <button class="case-tab-btn active" data-target="case1">
+                        <span>Запуск бизнеса</span>
+                        <strong>Система до первой выручки</strong>
+                    </button>
+                    <button class="case-tab-btn" data-target="case2">
+                        <span>Образование</span>
+                        <strong>Устранение кассовых разрывов</strong>
+                    </button>
+                    <button class="case-tab-btn" data-target="case3">
+                        <span>Маркетплейсы</span>
+                        <strong>Учёт для селлера Wildberries</strong>
+                    </button>
+                    <button class="case-tab-btn" data-target="case4">
+                        <span>Строительство</span>
+                        <strong>Управленческий учёт с нуля</strong>
+                    </button>
+                </div>
+
+                <!-- Контент кейсов -->
+                <div class="cases-tabs-content">
+                    
+                    <!-- Кейс 1 -->
+                    <div class="case-tab-pane active" id="case1">
+                        <div class="case-tags-premium">
+                            <div class="case-tag-premium">Управленческий учёт</div>
+                            <div class="case-tag-premium">Запуск бизнеса</div>
+                        </div>
+                        <h3 class="case-title-premium">Финансовая система до первой выручки: чтобы не потерять деньги в первый год</h3>
+                        <p class="case-desc-premium">Предприниматель на старте - без хаоса и долгов, но без финансового фундамента. Не знал, как считать налоги, работать с НДС и не допустить кассовых разрывов.</p>
+                        
+                        <div class="case-pane-cols">
+                            <div>
+                                <strong>Ситуация:</strong>
+                                <p>нет системы учёта, нет логики денежных потоков, непонятна налоговая нагрузка. Риск кассовых разрывов с первых месяцев.</p>
+                            </div>
+                            <div>
+                                <strong>Что сделано:</strong>
+                                <p>рассчитала налоговую нагрузку, выбрала режим с учётом B2B и B2C, разобрала механику НДС, настроила учёт и движение денежных средств.</p>
+                            </div>
+                            <div>
+                                <strong>Результат:</strong>
+                                <p>чёткое понимание налоговой нагрузки, стратегия работы с НДС без потерь, модель управления потоками - ещё до первой выручки.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кейс 2 -->
+                    <div class="case-tab-pane" id="case2">
+                        <div class="case-tags-premium">
+                            <div class="case-tag-premium">Управленческий учёт</div>
+                            <div class="case-tag-premium">Образование</div>
+                        </div>
+                        <h3 class="case-title-premium">ОДДС и устранение кассовых разрывов в школе музыки</h3>
+                        <p class="case-desc-premium">Регулярная нехватка денег на аренду, зарплаты и налоги. Оплаты клиентов терялись, LTV учеников не считался, реальная прибыль была непонятна.</p>
+                        
+                        <div class="case-pane-cols">
+                            <div>
+                                <strong>Ситуация:</strong>
+                                <p>кассовые разрывы каждый месяц. Оплаты теряются в таблицах. Нет аналитики по клиентам и сотрудникам.</p>
+                            </div>
+                            <div>
+                                <strong>Что сделано:</strong>
+                                <p>внедрила ОДДС, автоматизировала учёт платежей. Провела анализ вклада каждого сотрудника - исключили неэффективные позиции.</p>
+                            </div>
+                            <div>
+                                <strong>Результат:</strong>
+                                <p>выявлены реальные причины кассовых проблем. Повышена собираемость платежей. Снижены издержки. Решения принимаются на фактах.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кейс 3 -->
+                    <div class="case-tab-pane" id="case3">
+                        <div class="case-tags-premium">
+                            <div class="case-tag-premium">Управленческий учёт</div>
+                            <div class="case-tag-premium">Маркетплейсы</div>
+                        </div>
+                        <h3 class="case-title-premium">Система учёта для селлера Wildberries: 3 года в бизнесе - не знал, сколько зарабатывает</h3>
+                        <p class="case-desc-premium">Продажи идут, закупки идут. Но полной картины нет: непонятно, есть ли свободные деньги, какие расходы лишние и где риски.</p>
+                        
+                        <div class="case-pane-cols">
+                            <div>
+                                <strong>Ситуация:</strong>
+                                <p>управленческого учёта нет совсем. Решения - на ощущениях. Непонятно, есть ли реальная прибыль.</p>
+                            </div>
+                            <div>
+                                <strong>Что сделано:</strong>
+                                <p>разработала систему в Google Таблицах: база операций, автоотчёт по движению денег, дашборд с ключевыми показателями, платёжный календарь. Записала видеоинструкцию без терминов.</p>
+                            </div>
+                            <div>
+                                <strong>Результат:</strong>
+                                <p>предприниматель видит приход, расход, свободные средства, структуру затрат и финансовые риски. Понимает, что делать дальше.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кейс 4 -->
+                    <div class="case-tab-pane" id="case4">
+                        <div class="case-tags-premium">
+                            <div class="case-tag-premium">Управленческий учёт</div>
+                            <div class="case-tag-premium">Строительство</div>
+                        </div>
+                        <h3 class="case-title-premium">Управленческий учёт с нуля в строительном бизнесе</h3>
+                        <p class="case-desc-premium">Две компании (ООО + ИП), выручка 20-50 млн ₽/мес. Данные в десятках Excel-файлов и «на бумажке». Собственник не понимал, прибылен ли бизнес.</p>
+                        
+                        <div class="case-pane-cols">
+                            <div>
+                                <strong>Ситуация:</strong>
+                                <p>нет ОДДС, ОПиУ, Баланса. Нет понимания рентабельности по направлениям. Решения - на ощущениях.</p>
+                            </div>
+                            <div>
+                                <strong>Что сделано:</strong>
+                                <p>собрала единую модель из разрозненных данных. Построила три ключевых отчёта за 6 месяцев ретроспективы. Провела анализ прибыльности и ликвидности.</p>
+                            </div>
+                            <div>
+                                <strong>Результат:</strong>
+                                <p>собственник увидел реальные потоки и свободные деньги. Определил прибыльные направления и зоны, требующие оптимизации.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section-padding">
+        <div class="container">
+            <h2 style="text-align: center;">ЧАСТЫЕ ВОПРОСЫ ВЛАДЕЛЬЦЕВ БИЗНЕСА И МОИ ЧЕСТНЫЕ ОТВЕТЫ.</h2>
+            
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Как быстро я увижу первый результат вашей работы?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Базовый порядок наводится за 2-3 недели: мы собираем ДДС, и вы сразу видите, где заморожены деньги. Полная картина с ОПиУ и балансом занимает около 1,5 месяцев.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Нужно ли мне будет увольнять своего бухгалтера?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Нет. Бухгалтер работает для государства (сдает налоговые декларации). Я - работаю для собственника (считаю реальную прибыль). Наши роли отлично дополняют друг друга.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>В каких программах вы собираете управленческий учет?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Я подбираю софт под ваш бюджет и задачи: от профессиональных Google Таблиц до специализированных сервисов (Финтабло, ПланФакт) и настройки связок с 1С.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Вы работаете как удаленный сотрудник или в штате?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Я работаю в формате аутсорс-партнера. Вы не платите за мое рабочее место и налоги с зарплаты, при этом получаете компетенции уровня топ-менеджера за комфортные деньги.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Экран 7: Контакты / CTA -->
+    <section id="contacts" class="section-padding" style="background: var(--bg-white);">
+        <div class="container">
+            <div class="cta-premium">
+                
+                <div class="cta-text-side">
+                    <h2>ГОТОВЫ ВЗЯТЬ ЦИФРЫ ПОД КОНТРОЛЬ?</h2>
+                    <p class="cta-desc">Напишите мне. Мы обсудим текущую ситуацию в вашей компании на короткой ознакомительной встрече, и я подскажу первые шаги.</p>
+                    
+                    <div class="cta-steps">
+                        <div class="cta-step">
+                            <div class="cta-step-num">1</div>
+                            <p><strong>Шаг 1:</strong> вы коротко описываете нишу и главную финансовую проблему вашего бизнеса.</p>
+                        </div>
+                        <div class="cta-step">
+                            <div class="cta-step-num">2</div>
+                            <p><strong>Шаг 2:</strong> мы назначаем видео встречу на которой я задаю уточняющие вопросы.</p>
+                        </div>
+                        <div class="cta-step">
+                            <div class="cta-step-num">3</div>
+                            <p><strong>Шаг 3:</strong> вы получаете понятный план наведения порядка в цифрах.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-visual-side">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Офис" class="cta-visual-bg">
+                    <div class="cta-visual-overlay"></div>
+                    
+                    <div class="tg-card">
+                        <div class="tg-card-header">
+                            <img src="https://i.yapx.ru/du68z.png" alt="Наталья Ерохина">
+                            <h4>Наталья Ерохина</h4>
+                            <div class="tg-status">в сети</div>
+                        </div>
+                        <a href="https://t.me/m/gTU09MxQYWRi" target="_blank" rel="noopener noreferrer" class="btn" style="width: 100%; background: #2AABEE; font-size: 16px; padding: 18px 0; box-shadow: 0 8px 20px rgba(42, 171, 238, 0.3);">
+                            НАПИСАТЬ В TELEGRAM
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid" style="grid-template-columns: 1fr 1fr;">
+            <div>
+                <h3 style="color: #fff; margin-bottom: 10px;">НАТАЛЬЯ ЕРОХИНА</h3>
+                <h3 style="color: #fff; font-size: 14px;">Ваш надежный партнер<br>в мире корпоративных финансов</h3>
+            </div>
+            <div style="text-align: right;">
+                <a href="#process">Этапы работы</a>
+                <a href="#faq">Ответы на вопросы</a>
+                <p style="margin-top: 20px; opacity: 0.8;">Будние дни: с 08:00 до 18:00 по МСК</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Аккордеон для FAQ
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(otherItem => otherItem.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const headerOffset = 70;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            });
+        });
+
+        // Слайдер (Как я работаю)
+        const track = document.getElementById('sliderTrack');
+        const slides = Array.from(track.querySelectorAll('.slide-item') || []);
+        const btnNext = document.getElementById('btnNext');
+        const btnPrev = document.getElementById('btnPrev');
+        let currentSlide = 0;
+
+        function updateSlider() {
+            if (!track || slides.length === 0) return;
+            const slideWidth = slides[0].getBoundingClientRect().width;
+            const gap = 24; 
+            track.style.transform = `translateX(-${currentSlide * (slideWidth + gap)}px)`;
+        }
+
+        if (btnNext && btnPrev) {
+            btnNext.addEventListener('click', () => {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    updateSlider();
+                }
+            });
+
+            btnPrev.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlider();
+                }
+            });
+
+            window.addEventListener('resize', updateSlider);
+
+            // Свайп для мобильных устройств
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            track.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, {passive: true});
+
+            track.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, {passive: true});
+
+            function handleSwipe() {
+                if (touchStartX - touchEndX > 50 && currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    updateSlider();
+                }
+                if (touchEndX - touchStartX > 50 && currentSlide > 0) {
+                    currentSlide--;
+                    updateSlider();
+                }
+            }
+        }
+
+        // Табы для кейсов
+        const caseBtns = document.querySelectorAll('.case-tab-btn');
+        const casePanes = document.querySelectorAll('.case-tab-pane');
+
+        caseBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Убираем active у всех
+                caseBtns.forEach(b => b.classList.remove('active'));
+                casePanes.forEach(p => p.classList.remove('active'));
+
+                // Добавляем active текущему
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
